@@ -1,17 +1,21 @@
 function calcAverageCalories(days) {
-  // якщо масив порожній
+  // если массив пустой
   if (days.length === 0) {
     return 0;
   }
 
-  // рахуємо суму калорій
-  const total = days.reduce((sum, day) => sum + day.calories, 0);
+  let total = 0;
 
-  // повертаємо середнє значення
+  // считаем сумму через цикл
+  for (const day of days) {
+    total += day.calories;
+  }
+
+  // среднее значение
   return total / days.length;
 }
 
-// Перевірка (залишити як є)
+// Проверка (оставь как есть)
 console.log(
   calcAverageCalories([
     { day: "monday", calories: 3010 },
